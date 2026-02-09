@@ -1,0 +1,187 @@
+<ngx-spinner
+  [bdColor]="getSpinnerBg()"
+  size="medium"
+  [color]="getSpinnerColor()"
+  type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+
+<!-- Spinner -->
+<!-- Navbar Start -->
+<header id="topnav">
+  <div class="nav-wrapper">
+
+    <!-- LOGO -->
+    <a class="logo" routerLink="">
+      <img src="images/logo/PIC.png" alt="PIC" />
+      <span class="brand-name text-primary">PIC TECHNOLOGY</span>
+    </a>
+
+    <!-- TOGGLE MOBILE -->
+    <button class="custom-toggler"
+            (click)="toggleMenu()"
+            aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav id="navigation" [class.open]="isMenuOpen">
+      <ul class="navigation-menu">
+
+        <li>
+          <a routerLink="" (click)="closeMenu()" class="text-black">Accueil</a>
+        </li>
+
+        <li class="has-dropdown">
+          <a class="text-black">Services</a>
+
+          <ul class="dropdown" style="list-style: none;">
+            <!-- <li>
+              <a routerLink="/services"
+                 (click)="closeMenu()">Tous les services</a>
+            </li> -->
+
+            <li *ngFor="let volet of voletList">
+              <a [routerLink]="['/services']"
+                 [queryParams]="{ volet: volet.id }"
+                 (click)="closeMenu()">
+                {{ volet.titre }}
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          <a routerLink="/produits" (click)="closeMenu()" class="text-black">Produits</a>
+        </li>
+
+        <li>
+          <a routerLink="/experiences" (click)="closeMenu()" class="text-black">Expériences</a>
+        </li>
+
+        <li>
+          <a routerLink="/actuality" (click)="closeMenu()" class="text-black">Blog</a>
+        </li>
+
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- Navbar End -->
+<!--end header-->
+<!-- Navbar End -->
+<router-outlet />
+<!-- Footer Start -->
+<footer class="footer-futuriste" id="contact">
+
+  <div class="container-fluid px-0">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="footer-py-60">
+          <div class="row gy-5 gx-3">
+
+            <!-- ================= LEFT : INFOS ================= -->
+            <div class="col-lg-5 col-12 ps-lg-5">
+
+              <!-- Logo -->
+              <div class="d-flex align-items-center mb-3">
+                <img src="images/logo/PIC.png" height="48" alt="">
+                <strong class="fs-4 ms-2 text-primary">PIC TECHNOLOGY</strong>
+              </div>
+
+              <p class="text-black">
+                Nous accompagnons les entreprises dans leur transformation digitale
+                à travers des solutions informatiques modernes, sécurisées et
+                parfaitement adaptées à leurs besoins.
+              </p>
+
+              <!-- Contact info -->
+              <div class="d-flex align-items-center mt-3 contact-item">
+                <i class="uil uil-phone"></i>
+                <span>{{contact.telephone}}</span>
+              </div>
+
+              <div class="d-flex align-items-center mt-3 contact-item">
+                <i class="uil uil-at"></i>
+                <a href="mailto:{{contact.email}}">{{contact.email}}</a>
+              </div>
+
+              <div class="d-flex align-items-center mt-3 contact-item">
+                <i class="uil uil-location-point"></i>
+                <span>{{contact.adresse}}</span>
+              </div>
+
+              <!-- Social -->
+              <p class="mt-4 fw-semibold text-white">Suivez-nous</p>
+              <ul class="list-unstyled d-flex gap-3 mt-3">
+                @for (rs of reseauSocialList; track rs.id) {
+                <li>
+                  <a href="{{rs.url}}" target="_blank" class="social-icon">
+                    <i class="uil uil-{{rs.icon}}"></i>
+                  </a>
+                </li>
+                }
+              </ul>
+            </div>
+
+            <!-- ================= RIGHT : FORM ================= -->
+            <div class="col-lg-6 col-12 ms-auto pe-lg-5">
+              <div class="form-card">
+
+                <h4 class="fw-bold text-center mb-2">Contactez-nous</h4>
+                <p class="text-muted text-center mb-2">
+                  Une question ou un projet ?
+                </p>
+                <p class="text-muted text-center mb-4">
+                  Notre équipe vous répond rapidement.
+                </p>
+                
+
+                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <input type="text" class="form-control rounded" placeholder="Prénom *" formControlName="prenom">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <input type="text" class="form-control rounded" placeholder="Nom *" formControlName="nom">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <input type="email" class="form-control rounded" placeholder="Email *" formControlName="email">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <input type="tel" class="form-control rounded" placeholder="Téléphone *" formControlName="telephone">
+                    </div>
+                    <div class="col-12 mb-3">
+                      <input type="text" class="form-control rounded" placeholder="Sujet *" formControlName="sujet">
+                    </div>
+                    <div class="col-12 mb-4">
+                      <textarea class="form-control rounded" rows="5" placeholder="Votre message..." formControlName="message"></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn w-100 fw-semibold text-white" [disabled]="!contactForm.valid">
+                        Envoyer le message
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM ================= -->
+  <div class="footer-bottom text-center">
+    <p class="mb-0 text-black-50">© {{currentYear()}} PIC-TECHNOLOGY — Tous droits réservés.</p>
+  </div>
+
+</footer>

@@ -1,0 +1,110 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "pic_technology": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/pic_technology",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css",
+              "public/libs/tiny-slider/tiny-slider.css",
+              "public/libs/tobii/css/tobii.min.css",
+              "public/css/bootstrap.min.css",
+              "public/libs/@mdi/font/css/materialdesignicons.min.css",
+              "public/libs/@iconscout/unicons/css/line.css",
+              "public/css/style.min.css"
+            ],
+            "scripts": [
+              "public/libs/bootstrap/js/bootstrap.bundle.min.js",
+              "public/libs/tiny-slider/min/tiny-slider.js",
+              "public/libs/tobii/js/tobii.min.js",
+              "public/libs/feather-icons/feather.min.js",
+              "public/js/plugins.init.js",
+              "public/js/app.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                          {
+                            "type": "initial",
+                            "maximumWarning": "2mb",
+                            "maximumError": "5mb"
+                          },
+                          {
+                            "type": "anyComponentStyle",
+                            "maximumWarning": "20kb",
+                            "maximumError": "30kb"
+                          }
+                        ]
+,
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "pic_technology:build:production"
+            },
+            "development": {
+              "buildTarget": "pic_technology:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  }
+}

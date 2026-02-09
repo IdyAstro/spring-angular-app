@@ -1,0 +1,1333 @@
+.hero-futuristic {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #f8fafc, #ffffff 70%);
+    color: #0f172a;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* GRID FUTURISTE (clair & discret) */
+.neon-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(13,110,253,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13,110,253,.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 22s linear infinite;
+    z-index: 0;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 120px 120px; }
+}
+
+/* CONTAINER */
+.hero-fx-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+/* BLOC TEXTE (glass light) */
+.hero-fx-content {
+    max-width: 520px;
+    backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.7);
+    padding: 40px;
+    border-radius: 22px;
+    border: 1px solid rgba(13,110,253,.18);
+    box-shadow: 0 30px 60px rgba(15,23,42,.08);
+    animation: fadeUp 1s ease forwards;
+}
+
+/* BADGE */
+.fx-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+/* TITRE */
+.fx-title {
+    margin-top: 20px;
+    font-size: 3.1rem;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #0f172a;
+}
+
+.fx-title span {
+    background: linear-gradient(to right, #0d6efd, #6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* TEXTE */
+.fx-text {
+    margin-top: 20px;
+    color: #475569;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* BOUTONS */
+.fx-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.fx-btn-primary {
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    color: #ffffff;
+    border-radius: 14px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(13,110,253,.35);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.fx-btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 18px 45px rgba(102,16,242,.45);
+}
+
+.fx-btn-ghost {
+    padding: 14px 30px;
+    border: 2px solid #0d6efd;
+    border-radius: 14px;
+    color: #0d6efd;
+    font-weight: 600;
+    transition: all .3s;
+    background: transparent;
+}
+
+.fx-btn-ghost:hover {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+/* IMAGE + HOLOGRAMMES LIGHT */
+.hero-fx-visual {
+    position: relative;
+}
+
+.hero-fx-visual img {
+    width: 500px;
+    z-index: 2;
+    position: relative;
+    animation: floatImg 6s ease-in-out infinite;
+}
+
+.holo-ring {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 2px dashed rgba(13,110,253,.35);
+    animation: spin 18s linear infinite;
+}
+
+.holo-ring.delay {
+    inset: -60px;
+    border-color: rgba(102,16,242,.3);
+    animation-duration: 26s;
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes floatImg {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .hero-fx-container {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 10%;
+        margin-bottom: 10%;
+    }
+
+    .hero-fx-visual img {
+        width: 300px;
+    }
+
+    .fx-actions {
+        justify-content: center;
+    }
+}
+
+
+/* =========================================================
+   SECTION A PROPOS – DESIGN PROFESSIONNEL
+========================================================= */
+
+
+
+/* =========================================================
+   CARTES A PROPOS
+========================================================= */
+
+.about-card {
+  position: relative;
+  background: #ffffff;
+  /* padding: 40px; */
+  /* border: 1px solid rgba(13,110,253,0.18);
+  border-radius: 12px; */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.about-card:hover {
+  box-shadow: 0 12px 30px rgba(13,110,253,0.15);
+  transform: translateY(-6px);
+  background: #f8fbff;
+}
+
+.about-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.about-card:hover::before {
+  opacity: 1;
+}
+
+
+
+/* =========================================================
+   IMAGE INTERACTIVE
+========================================================= */
+.interactive-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.interactive-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.interactive-card:hover img {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+
+/* =========================================================
+   DÉCORATION FLOTTANTE (SUBTILE)
+========================================================= */
+
+.decorative-shapes .shape {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: rgba(13,110,253,0.06);
+  border-radius: 50%;
+  animation: float 10s ease-in-out infinite;
+  z-index: 0;
+}
+
+.decorative-shapes .square {
+  border-radius: 22px;
+  background: rgba(102,16,242,0.05);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(20px); }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .about-card {
+    padding: 28px;
+  }
+
+  .interactive-card img {
+    height: 220px;
+  }
+}
+
+
+
+
+/* ================= SECTION EXPÉRIENCES ================= */
+
+.section-experiences {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ligne décorative */
+.line-deco {
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #6ea8fe);
+    border-radius: 10px;
+    margin: 0 auto 18px;
+}
+
+/* Titre */
+.section-title {
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 2px;
+    background: rgba(13,110,253,0.25);
+}
+
+/* Description */
+.section-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5f6f87;
+}
+
+/* Effet doux en arrière-plan */
+.section-experiences::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    background: rgba(13,110,253,0.08);
+    border-radius: 50%;
+}
+
+.section-experiences::after {
+    content: "";
+    position: absolute;
+    bottom: -70px;
+    left: -70px;
+    width: 220px;
+    height: 220px;
+    background: rgba(13,110,253,0.05);
+    border-radius: 50%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* ==============================
+   Cartes expériences - style pro 90% blanc
+============================== */
+
+/* Structure de la carte */
+.experience-card {
+      background: linear-gradient(
+        120deg,
+        rgba(13,110,253,0.06),
+        transparent 60%
+    );
+    color: #212529;
+    transition: all 0.35s ease;
+    cursor: pointer;
+
+    /* structure nette */
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 360px;
+
+    /* style corporate léger */
+    /* border: 1px solid rgba(13,110,253,0.12); */
+    border-bottom: 5px solid #0d6efd;
+    border-radius: 12px;
+}
+
+/* Dégradé subtil au survol */
+.experience-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        rgba(13,110,253,0.06),
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.experience-card:hover::before {
+    opacity: 1;
+}
+
+
+.experience-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 35px rgba(13,110,253,0.2);
+}
+
+/* Reflets subtils */
+.experience-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at top right,
+        rgba(255,255,255,0.2),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+/* Icône */
+.icon-wrapper {
+    font-size: 2.5rem;
+    color: #0d6efd; /* accent bleu pro */
+    transition: transform 0.3s ease, color 0.3s ease;
+    position: relative;
+    z-index: 1;
+
+}
+
+.experience-card:hover .icon-wrapper {
+    transform: scale(1.15) rotate(10deg);
+    /* color: #6610f2;  */
+
+}
+
+/* Titres */
+.experience-title, .card-title {
+    color: #212529;
+    font-weight: 600;
+    margin-top: 15px;
+    font-size: 1.15rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Description limitée à 3 lignes */
+.experience-desc, .card-desc {
+    color: #495057;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    z-index: 1;
+}
+
+/* Badge */
+.badge-service {
+    background: rgba(13,110,253,0.08); /* léger accent bleu */
+    color: #0d6efd;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media (max-width: 768px) {
+    .experience-card {
+        height: auto;
+        padding: 22px;
+    }
+
+    .icon-wrapper {
+        font-size: 2rem;
+    }
+
+    .experience-title {
+        font-size: 1.05rem;
+    }
+
+    .experience-desc {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===========================================
+   Responsive
+=========================================== */
+@media (max-width: 991px) {
+    .experience-card {
+        height: 320px; /* ajustement tablette */
+        padding: 20px;
+    }
+    .experience-title, .card-title {
+        font-size: 1.1rem;
+    }
+    .experience-desc, .card-desc {
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+img {
+    transition: transform .4s ease;
+}
+img:hover {
+    transform: scale(1.03);
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.my_section {
+    margin: 30px 0;
+}
+
+
+/* ================= SECTION SERVICES ================= */
+
+.service-image-wrapper {
+  width: 100%;
+  height: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-service {
+  font-size: 32px;
+  color: #fff;
+}
+
+
+.section-services {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ligne décorative */
+.section-services .line-deco {
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #6ea8fe);
+    border-radius: 10px;
+    margin: 0 auto 18px;
+}
+
+/* Titre */
+.section-services .section-title {
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-services .section-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 2px;
+    background: rgba(13,110,253,0.25);
+}
+
+/* Description */
+.section-services .section-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5f6f87;
+}
+
+/* Effets doux en arrière-plan */
+.section-services::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    background: rgba(13,110,253,0.08);
+    border-radius: 50%;
+}
+
+.section-services::after {
+    content: "";
+    position: absolute;
+    bottom: -70px;
+    left: -70px;
+    width: 220px;
+    height: 220px;
+    background: rgba(13,110,253,0.05);
+    border-radius: 50%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-services .section-title {
+        font-size: 1.6rem;
+    }
+}
+
+
+/* =========================================================
+   SLIDER SERVICES
+========================================================= */
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 30px;     
+    min-height: 460px;      
+}
+
+.slider-wrapper {
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  flex: 0 0 calc(25% - 20px); /* 25% par carte moins la marge */
+  margin-right: 20px;
+}
+
+.slide:last-child {
+  margin-right: 0;
+}
+
+@media (max-width: 991px) {
+    .slide {
+        flex: 0 0 calc(50% - 15px); /* tablette : 2 cartes par ligne */
+        margin-right: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .slide {
+        flex: 0 0 100%; /* mobile : 1 carte par ligne */
+        margin-right: 0;
+    }
+}
+
+/* ==================== SECTION TITRE ==================== */
+.section-services {
+    background: #f8f9fa;
+    position: relative;
+}
+.line-deco {
+    display: inline-block;
+    width: 60px;
+    height: 4px;
+    border-radius: 50px;
+    background: linear-gradient(90deg,#0d6efd,#6610f2);
+    animation: pulseLine 2s infinite alternate;
+    margin: auto;
+}
+@keyframes pulseLine {
+    0% { transform: scaleX(0.8); opacity:0.6; }
+    100% { transform: scaleX(1.2); opacity:1; }
+}
+.section-title {
+    font-size: 2rem;
+    background: linear-gradient(90deg,#0d6efd,#6610f2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.section-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* ==================== CARD SERVICE ==================== */
+.card-service {
+    height: 380px;     
+    padding: 20px; 
+    background: var(--white);
+    border-radius: 18px;
+    
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    backdrop-filter: blur(6px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        0 12px 30px rgba(13,110,253,0.25);
+
+    transition:
+        transform 0.45s cubic-bezier(.22,.61,.36,1),
+        box-shadow 0.45s cubic-bezier(.22,.61,.36,1);
+}
+
+/* Hover desktop */
+.card-service:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 25px 45px rgba(13,110,253,0.35);
+}
+
+/* Halo lumineux */
+.card-service::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right,
+        rgba(255,255,255,0.25),
+        transparent 60%);
+    pointer-events: none;
+    opacity: 0.4;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card-service:hover::after {
+    opacity: 0.6;
+    transform: scale(1.1);
+}
+
+/* ==================== BADGE ==================== */
+.badge-service {
+    display: inline-block;
+    background: #0d6efd;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    white-space: normal;        /* autorise le retour à la ligne */
+    word-break: break-word;     /* coupe les mots trop longs */
+    text-align: center;         /* optionnel : meilleur rendu */
+    line-height: 1.4;
+}
+
+/* ==================== ICON ==================== */
+.icon-wrapper {
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.icon-wrapper::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card-service:hover .icon-wrapper::before {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.icon-service {
+    font-size: 42px;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+
+.card-service:hover .icon-service {
+    transform: rotate(12deg) scale(1.25);
+}
+
+/* ==================== TITRE ==================== */
+.card-title {
+    font-weight: 700;
+}
+
+/* ==================== DESCRIPTION ==================== */
+.card-desc {
+    height: 70px;
+    overflow: hidden;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+}
+
+/* ==================== SLIDER BUTTONS ==================== */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    font-size: 22px;
+    padding: 12px 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+
+    box-shadow: 0 8px 20px rgba(13,110,253,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slider-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn.prev { left: -12px; }
+.slider-btn.next { right: -12px; }
+
+/* ==================== BOUTON VOIR PLUS ==================== */
+.btn-see-more {
+    background: linear-gradient(135deg,#0d6efd,#0b5ed7);
+    color:#fff;
+    border-radius: 50px;
+    padding: 12px 32px;
+    transition: all 0.4s ease;
+    box-shadow:0 8px 20px rgba(13,110,253,0.3);
+}
+
+.btn-see-more:hover {
+    transform: translateY(-4px);
+    box-shadow:0 14px 30px rgba(13,110,253,0.45);
+}
+
+/* ==================== PARTICULES ==================== */
+.floating-particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.particle-circle {
+    width: 150px;
+    height: 150px;
+    background: rgba(13,110,253,0.15);
+    top:10%;
+    left:5%;
+}
+
+.particle-square {
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+    background: rgba(13,110,253,0.12);
+    top:30%;
+    right:10%;
+}
+
+.particle-small {
+    width: 80px;
+    height: 80px;
+    background: rgba(13,110,253,0.1);
+    bottom:20%;
+    left:50%;
+}
+
+/* ==================== ANIMATION ==================== */
+.animate-slide {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: slideUpFade 0.9s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes slideUpFade {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== MOBILE OPTIMISATION ==================== */
+@media (max-width: 991px) {
+
+    .card-service {
+        height: auto;
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    /* Effet tap mobile */
+    .card-service:active {
+        transform: scale(0.97);
+        box-shadow: 0 10px 22px rgba(13,110,253,0.25);
+    }
+
+    .icon-service {
+        font-size: 36px;
+    }
+
+    .card-desc {
+        font-size: 0.9rem;
+        height: auto;
+    }
+
+    /* Boutons slider plus accessibles */
+    .slider-btn {
+        padding: 14px 20px;
+        font-size: 20px;
+    }
+
+    /* Supprimer hover inutile sur mobile */
+    .card-service:hover,
+    .card-service:hover .icon-service,
+    .card-service:hover::after,
+    .card-service:hover .icon-wrapper::before {
+        transform: none;
+        opacity: inherit;
+    }
+
+    /* Nettoyage visuel */
+    .floating-particle {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   SECTION PRODUITS – BLEU CLAIR MODERNE
+========================================================= */
+
+.section-produits-blue-light {
+    background: linear-gradient(135deg, #e7f1ff, #f5f9ff);
+}
+
+/* Ligne décorative soft */
+.line-deco-soft {
+    display: inline-block;
+    width: 80px;
+    height: 4px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #0d6efd, #6ea8fe);
+}
+
+/* Texte */
+.section-desc-soft {
+    max-width: 720px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #495057;
+}
+
+/* =========================================================
+   SECTION CARTES – BLEU LÉGÈREMENT ASSOMBRI
+========================================================= */
+
+.produits-glass-bg {
+    background: linear-gradient(
+        180deg,
+        #dbe9ff,   
+        #eef4ff    
+    );
+}
+
+/* =========================================================
+   AUTRE SECTION PRODUITS
+=========================================================linear-gradient(180deg, #f4f8ff, #ffffff) */
+
+.section-produits {
+    background: var(--blue-main);
+}
+
+/* Ligne décorative */
+.line-deco {
+    display: inline-block;
+    width: 80px;
+    height: 4px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+}
+
+/* Titre */
+.section-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+.section-desc {
+    max-width: 700px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #6c757d;
+}
+
+
+
+/* ================= PRODUITS – CARTES ================= */
+
+.product-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(13,110,253,0.08);
+    overflow: hidden;
+    transition: all 0.35s ease;
+    position: relative;
+    
+}
+
+/* ligne décorative */
+.product-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: linear-gradient(90deg, #0d6efd, #4f8cff);
+    transition: width 0.35s ease;
+}
+
+.product-card:hover::before {
+    width: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(6px) scale(1.0);
+
+    box-shadow: 0 20px 45px rgba(13,110,253,0.18);
+}
+
+/* ================= IMAGE ================= */
+
+.img-wrapper {
+    height: 260px;
+    overflow: hidden;
+    position: relative;
+}
+
+.img-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(13,110,253,0.05),
+        rgba(13,110,253,0.25)
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.product-card:hover .img-wrapper::after {
+    opacity: 1;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.07);
+}
+
+/* ================= CONTENU ================= */
+
+.product-title {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #0b1d3a;
+    margin-bottom: 12px;
+}
+
+.product-desc {
+    font-size: 0.95rem;
+    color: #5f6f87;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* ================= LIEN ================= */
+
+.product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #0d6efd;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.product-link::after {
+    content: "";
+    height: 2px;
+    width: 0;
+    background: #0d6efd;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.product-card:hover .product-link::after {
+    width: 100%;
+}
+
+.product-card:hover .product-link {
+    color: #084298;
+}
+
+/* ================= TEXTE LIMITÉ ================= */
+
+.text-truncate-multiline {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .img-wrapper {
+        height: 200px;
+    }
+
+    .product-title {
+        font-size: 1.2rem;
+    }
+}
+
+
+
+/* =========================================================
+   MAP
+========================================================= */
+.mapouter {
+    height: 400px;
+}
+
+
+.gmap_canvas {
+    height: 100%;
+    overflow: hidden;
+}
+
+.map-container {
+  width: 100%;
+  height: 75vh;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .map-container {
+    height: 600px;
+  }
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block; /* 🔥 très important */
+}
+
+/* =========================================================
+   OFFCANVAS
+========================================================= */
+.descDiv {
+    padding: 10px;
+    background: rgba(13,110,253,.1);
+    border-radius: 4px;
+    white-space: pre-wrap;
+}
+
+
+
+
+
+/* ===================== TEAM SECTION ===================== */
+/* SECTION */
+/* ===================== TEAM SECTION ===================== */
+
+
+/* SECTION */
+.team-style {
+    background: linear-gradient(180deg, #e7f0ff 0%, #ffffff 100%);
+    padding: 70px 0;
+}
+
+/* CONTAINER MEMBRE (INVISIBLE) */
+.team-card {
+    background: transparent;
+    padding: 25px 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+}
+
+/* AVATAR */
+.avatar-circle {
+    width: 150px;
+    height: 150px;
+    background: #ffffff;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .avatar-circle {
+    box-shadow: 0 10px 30px rgba(13,110,253,0.35);
+    transform: scale(1.06);
+}
+
+.avatar-circle img {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-text {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* TEXTE DESCRIPTION */
+.speech-bubble {
+    background: transparent;
+    color: #0b1d3a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 8px;
+    padding: 0 10px;
+}
+
+/* NOM */
+.team-name {
+    margin-top: 14px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #0b1d3a;
+}
+
+/* POSTE */
+.team-role {
+    font-size: 13px;
+    color: #0d6efd;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .avatar-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+    .avatar-circle img {
+        width: 95px;
+        height: 95px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+ 

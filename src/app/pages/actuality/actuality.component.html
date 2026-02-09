@@ -1,0 +1,90 @@
+<!-- Hero Start -->
+<section class="bg-half-170 d-table w-100" style="background: url('images/actuality.png') center center / cover no-repeat;">
+  <div class="bg-overlay"></div>
+  <div class="container">
+    <div class="row mt-5 justify-content-center">
+      <div class="col-lg-12 text-center">
+        <div class="pages-heading title-heading">
+          <h2 class="text-white title-dark">NOS ACTUALITÉS</h2>
+          <p class="text-white-50 para-desc mb-0 mx-auto">
+            Retrouvez toutes les actualités de la société PIC TECHNOLOGY
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="position-breadcrumb">
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ul class="breadcrumb rounded shadow mb-0 px-4 py-2">
+          <li class="breadcrumb-item active" aria-current="page">Actualités</li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+<!-- Hero End -->
+
+<!-- Actualités -->
+<section class="section">
+  <div class="container">
+
+    <!-- Recherche -->
+    <div class="mb-4 text-center">
+      <input type="text"
+             class="form-control w-50 d-inline-block"
+             placeholder="Rechercher une actualité..."
+             [(ngModel)]="searchKeyword"
+             (keyup.enter)="search()">
+      <button class="btn btn-primary ms-2" (click)="search()"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="btn btn-secondary ms-2" (click)="clearSearch()"><i class="fa-solid fa-arrow-rotate-right"></i></button>
+    </div>
+
+    <div class="row">
+      <div *ngFor="let actuality of actualityList; trackBy: trackById" class="col-lg-4 col-md-6 mt-4 pt-2">
+        <div class="card rounded shadow-sm overflow-hidden">
+
+          <!-- Image -->
+          <div class="overflow-hidden" style="height: 200px;">
+            <img *ngIf="actuality.imageUrl"
+                  [src]="imgUrl + actuality.imageUrl"
+                  class="w-100 h-100"
+                  style="object-fit: cover;"
+                  [alt]="actuality.nom">
+
+            <div *ngIf="!actuality.imageUrl" class="d-flex justify-content-center align-items-center h-100 bg-light text-muted">
+              Aucune image
+            </div>
+          </div>
+
+          <div class="card-body text-center p-4">
+            <h5 class="card-title">{{ actuality.nom }}</h5>
+            <p class="text-muted mb-2" *ngIf="actuality.publishedAt">
+              Publié le : {{ actuality.publishedAt | date:'dd/MM/yyyy' }}
+            </p>
+            <p class="card-text text-muted">{{ actuality.content | slice:0:100 }}...</p>
+            <button class="btn btn-sm btn-primary" (click)="goToDetails(actuality)">
+              Voir Plus ⟶
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Numérotée -->
+    <nav *ngIf="totalPages > 1" aria-label="Pagination" class="d-flex justify-content-center mt-4">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="page === 0">
+          <button class="page-link" (click)="previousPage()">⟵</button>
+        </li>
+        <li *ngFor="let p of pagesArray" class="page-item" [class.active]="p === page">
+          <button class="page-link" (click)="goToPage(p)">
+            {{ p + 1 }}
+          </button>
+        </li>
+        <li class="page-item" [class.disabled]="page >= totalPages - 1">
+          <button class="page-link" (click)="nextPage()">⟶</button>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+</section>

@@ -1,0 +1,281 @@
+<!-- Hero Start -->
+<section class="bg-half-170 d-table w-100 hero-slider">
+    <div class="bg-overlay bg-dark opacity-6"></div>
+
+    <div class="container position-relative">
+        <div class="row mt-5 justify-content-center ">
+            <div class="col-lg-12 text-center">
+                <div class="pages-heading title-heading">
+
+                    <h2 class="text-white title-dark animate__animated animate__fadeInDown">
+                        NOS SERVICES
+                    </h2>
+
+                    <p class="text-white-50 para-desc mb-0 mx-auto animate__animated animate__fadeInUp">
+                        Retrouvé la liste intégrale des services offerts par la société PIC-TECHNOLOGY
+                    </p>
+
+                    <!-- Chiffres clés -->
+                    <div class="d-flex justify-content-center mt-4 gap-4 counters-wrapper">
+                        <div class="counter text-white text-center">
+                            <h3 class="mb-0"><span class="count-number" data-target="100">0</span>+</h3>
+                            <small>Projets livrés</small>
+                        </div>
+                        <div class="counter text-white text-center">
+                            <h3 class="mb-0"><span class="count-number" data-target="50">0</span>+</h3>
+                            <small>Clients satisfaits</small>
+                        </div>
+                        <div class="counter text-white text-center">
+                            <h3 class="mb-0"><span class="count-number" data-target="10">0</span></h3>
+                            <small>Années d'expérience</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero End -->
+
+<section class="mb-5">
+    <div class="container">
+        <div class="row align-items-stretch">
+            @for(services of servicesList; track services.id){
+            <div class="col-lg-4 col-md-4 mt-4 pt-2"
+                 (click)="showServiceDetail(services)"
+                 style="cursor:pointer;">
+
+                <div class="card service-card text-center h-100 border-0 position-relative overflow-hidden p-4">
+
+                    <!-- Badge catégorie -->
+                    <span class="badge category-badge mb-3" style=" white-space: normal; word-break: break-word; text-align: center; line-height: 1.4; background: #0d6efd;">
+                        {{services.categorie?.volet?.titre}}
+                    </span>
+
+                    <!-- IMAGE SERVICE -->
+                    <div class="service-image-wrapper mb-3">
+                        <img *ngIf="services.photoUrl; else defaultIcon"
+                             [src]=" imgUrl + services.photoUrl"
+                             alt="Image service"
+                             class="service-image">
+
+                        <ng-template #defaultIcon>
+                            <div class="icon-wrapper">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+                        </ng-template>
+                    </div>
+
+                    <!-- Contenu -->
+                    <div class="card-body p-0">
+                        <h5 class="mb-2">{{services.categorie?.titre}}</h5>
+                        <p class="text-muted serviceTitre " >{{services.nom}}</p>
+                    </div>
+
+                    <!-- Icône décorative -->
+                    <span class="bg-icon"><i class="uil uil-setting"></i></span>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Témoignages Clients Start -->
+<!-- <section class="section bg-light py-5" id="temoignages">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="mb-3">Ce que nos clients disent</h2>
+                <p class="text-muted mb-5">
+                    Découvrez les retours de nos clients satisfaits après avoir utilisé nos services.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            
+            <div class="col-lg-4 col-md-6 mt-4">
+                <div class="card border-0 shadow p-4 text-center">
+                    <div class="mb-3">
+                        <i class="uil uil-comment-quote text-primary display-4"></i>
+                    </div>
+                    <p class="text-muted">"PIC-TECHNOLOGY a transformé notre projet digital avec un professionnalisme incroyable."</p>
+                    <h6 class="mb-0 fw-bold">Amadou K.</h6>
+                    <small class="text-muted">CEO, MaliTech</small>
+                      <div class="rating mt-3">
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                       
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-lg-4 col-md-6 mt-4">
+                <div class="card border-0 shadow p-4 text-center">
+                    <div class="mb-3">
+                        <i class="uil uil-comment-quote text-primary display-4"></i>
+                    </div>
+                    <p class="text-muted">"Une équipe réactive et compétente qui a su répondre à toutes nos attentes."</p>
+                    <h6 class="mb-0 fw-bold">Fatoumata S.</h6>
+                    <small class="text-muted">Directrice, InnovAssur</small>
+                      <div class="rating mt-3">
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-lg-4 col-md-6 mt-4">
+                <div class="card border-0 shadow p-4 text-center">
+                    <div class="mb-3">
+                        <i class="uil uil-comment-quote text-primary display-4"></i>
+                    </div>
+                    <p class="text-muted">"Un service client exceptionnel et un suivi constant du début à la fin du projet."</p>
+                    <h6 class="mb-0 fw-bold">Moussa D.</h6>
+                    <small class="text-muted">Manager, DigitalMali</small>
+                    <div class="rating mt-3">
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                        <i class="uil uil-star text-warning"></i>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+  
+       
+    </div>
+</section> -->
+<!-- Témoignages Clients End -->
+
+<!-- Detail service offcanvas -->
+<!-- Detail service offcanvas start -->
+<button id="offcanvasServiceBtn" class="btn btn-primary" type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#myOffcanvasService"
+        aria-controls="myOffcanvasService"
+        hidden>
+</button>
+
+
+<div class="offcanvas offcanvas-end service-offcanvas"
+style="padding-bottom: 4%;"
+     tabindex="-1"
+     id="myOffcanvasService"
+     aria-labelledby="myOffcanvasServiceLabel">
+
+    <!-- Header -->
+    <div class="offcanvas-header service-header">
+        <h5 id="myOffcanvasServiceLabel" class="text-white mb-0">
+            <i class="uil uil-setting me-2"></i>Détail du service
+        </h5>
+        <button type="button" class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <!-- Body -->
+    <div class="offcanvas-body">
+
+        <!-- Image -->
+        <div class="service-image "  *ngIf="selectedService?.photoUrl; else defaultIcon">
+            <img
+                [src]="imgUrl + selectedService?.photoUrl"
+                alt="Image du service"
+                class="img-fluid w-100 ">
+        </div>
+         <ng-template #defaultIcon>
+                            <div class="icon-wrapper">
+                                <i class="fa-solid fa-book w-100"></i>
+                            </div>
+        </ng-template>
+
+        <!-- Badge -->
+        <div class="text-center mb-3">
+            <span class="badge service-badge">
+                {{ selectedService?.categorie?.volet?.titre }}
+            </span>
+        </div>
+
+        <!-- Infos -->
+        <div class="service-info text-center">
+            <h4 class="fw-normal mb-2">
+                {{ selectedService?.nom }}
+            </h4>
+
+            <h4 class="text-black mb-3">
+                Catégorie : <strong>{{ selectedService?.categorie?.titre }}</strong>
+            </h4>
+        </div>
+
+        <!-- Icon décorative -->
+        <div class="service-icon text-center mt-4">
+            <i class="uil uil-setting"></i>
+        </div>
+
+    </div>
+</div>
+
+<style>
+/* Carte principale */
+.service-card {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform .3s, box-shadow .3s;
+}
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+}
+
+/* Image service */
+.service-image-wrapper {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.service-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+.service-card:hover .service-image {
+    transform: scale(1.1);
+}
+
+/* Badge */
+.category-badge {
+    padding: .35rem 1rem;
+    font-size: .8rem;
+    font-weight: 600;
+    background: linear-gradient(45deg,#0d6efd,#198754);
+    color: #fff;
+    border-radius: 50px;
+}
+
+/* Icône fallback */
+.icon-wrapper {
+    font-size: 3rem;
+    color: #0d6efd;
+}
+
+/* Icône décorative */
+.bg-icon {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    font-size: 5rem;
+    color: rgba(0,0,0,0.05);
+}
+</style>

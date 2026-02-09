@@ -1,0 +1,209 @@
+<!-- Hero Start -->
+<section class="bg-half-170 d-table w-100" style="background: url('images/actuality.png') center center / cover no-repeat;">
+  <div class="bg-overlay"></div>
+  <div class="container">
+    <div class="row mt-5 justify-content-center">
+      <div class="col-lg-12 text-center">
+        <div class="pages-heading title-heading">
+          <h2 class="text-white title-dark">NOS ACTUALITÉS</h2>
+          <p class="text-white-50 para-desc mb-0 mx-auto">
+            Retrouvez toutes les actualités récentes de la société PIC TECHNOLOGY
+          </p>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!isLoading && !isError && actualityDetails" class="position-breadcrumb">
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ul class="breadcrumb rounded shadow mb-0 px-4 py-2">
+          <li class="breadcrumb-item active" aria-current="page">Details actualité {{actualityDetails.nom}}</li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  
+</section>
+<!-- Hero End -->
+
+<section class="section">
+  <div class="container">
+    <div class="row">
+
+      <!-- ========== COLONNE GAUCHE : détails de l’actualité ========== -->
+      <div class="col-lg-8">
+        <!-- Chargement -->
+        <div *ngIf="isLoading" class="text-center p-5">
+          <p class="text-muted">Chargement de l'actualité...</p>
+        </div>
+
+        <!-- Erreur -->
+        <div *ngIf="!isLoading && isError" class="text-center p-5">
+          <p class="text-danger">Impossible de charger l'actualité. Veuillez réessayer plus tard.</p>
+          <button class="btn btn-secondary mt-3" (click)="backToList()">← Retour à la liste</button>
+        </div>
+
+        <!-- Contenu -->
+        <div *ngIf="!isLoading && !isError && actualityDetails" class="card shadow-sm border-0 rounded mb-4">
+
+          <!-- Image -->
+          <div *ngIf="actualityDetails.imageUrl" class="overflow-hidden rounded-top" style="height: 400px;">
+            <img [src]="imgUrl + actualityDetails.imageUrl"
+                 class="w-100 h-100"
+                 style="object-fit: cover;"
+                 [alt]="actualityDetails.nom">
+          </div>
+
+          <!-- Texte -->
+          <div class="card-body p-4">
+            <h3 class="card-title">{{ actualityDetails.nom }}</h3>
+            <p class="text-muted mb-2" *ngIf="actualityDetails.publishedAt">
+              Publié le : {{ actualityDetails.publishedAt | date:'dd/MM/yyyy' }}
+            </p>
+            <p class="card-text">{{ actualityDetails.content }}</p>
+          </div>
+
+          <!-- 🔹 Formulaire de commentaire -->
+          <div class="card-body border-top p-4">
+            <h5>Laisser un commentaire</h5>
+            <form (ngSubmit)="submitComment()">
+
+              <div class="mb-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Votre nom"
+                  [(ngModel)]="newComment.author"
+                  name="author"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <textarea
+                  class="form-control"
+                  rows="4"
+                  placeholder="Votre commentaire"
+                  [(ngModel)]="newComment.content"
+                  name="content"
+                  required
+                ></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit" [disabled]="!isCommentFormValid()">
+                Publier
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Bouton retour en bas -->
+        <div class="mb-4">
+          <button class="btn btn-secondary" (click)="backToList()">← Retour à la liste</button>
+        </div>
+
+        <!-- 🔹 Liste des commentaires existants -->
+<div class="mb-4 comments-section">
+  <h5>Commentaires ({{ comments.length }})</h5>
+
+  <div *ngIf="comments.length > 0; else noComment">
+    <div *ngFor="let c of pagedComments" class="comment-card mb-3 p-3 position-relative">
+      <strong class="comment-author">{{ c.author }}</strong>
+      <small class="text-muted ms-2 comment-date">
+        {{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}
+      </small>
+      <p class="mb-0 mt-2 comment-content">{{ c.content }}</p>
+    </div>
+
+    <!-- Pagination -->
+    <!-- Pagination -->
+<nav *ngIf="totalPages > 1" aria-label="Commentaires navigation">
+  <ul class="pagination justify-content-center mt-3">
+
+    <!-- Précédent -->
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button
+        class="page-link"
+        type="button"
+        (click)="prevPage()"
+        [disabled]="currentPage === 1">
+        Précédent
+      </button>
+    </li>
+
+    <!-- Page actuelle -->
+    <li class="page-item disabled">
+      <span class="page-link">
+        {{ currentPage }} / {{ totalPages }}
+      </span>
+    </li>
+
+    <!-- Suivant -->
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button
+        class="page-link"
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages">
+        Suivant
+      </button>
+    </li>
+
+  </ul>
+</nav>
+
+  </div>
+
+  <ng-template #noComment>
+    <p class="text-muted">Aucun commentaire pour le moment.</p>
+  </ng-template>
+</div>
+
+
+      </div>
+
+      <!-- ========== COLONNE DROITE : actualités récentes ========== -->
+      <div class="col-lg-4 mt-5 mt-lg-0">
+        <h5 class="mb-3">Actualités récentes</h5>
+        <h6 class="text-muted" style="font-weight: 100;">Retrouvez ici les actualités qui pourraient vous intéresser</h6>
+
+        <div *ngIf="recentActualities.length === 0" class="text-muted">
+          Aucune actualité récente pour le moment.
+        </div>
+
+        <div *ngFor="let item of recentActualities"
+     class="card border-0 shadow-sm rounded-3 mb-4 actuality-card"
+     style="cursor:pointer;">
+
+  <!-- IMAGE -->
+  <div class="position-relative overflow-hidden rounded-top" style="height:170px;">
+    <img *ngIf="item.imageUrl"
+         [src]="imgUrl + item.imageUrl"
+         class="w-100 h-100 actuality-img"
+         alt="{{ item.nom }}">
+  </div>
+
+  <!-- CONTENU -->
+  <div class="card-body p-3">
+
+    <h6 class="fw-bold mb-1 text-dark text-clamp-2">
+      {{ item.nom }}
+    </h6>
+
+    <small class="text-muted d-block mb-2">
+      <i class="uil uil-calendar-alt me-1"></i>
+      {{ item.publishedAt | date:'dd/MM/yyyy' }}
+    </small>
+
+    <a class="btn btn-outline-primary btn-sm"
+       [routerLink]="['/actuality', item.id]">
+      Lire l’article
+    </a>
+
+  </div>
+</div>
+
+      </div>
+
+    </div>
+  </div>
+</section>

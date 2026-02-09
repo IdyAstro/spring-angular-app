@@ -1,0 +1,284 @@
+/* ===============================
+   NAVBAR FUTURISTE LIGHT
+=============================== */
+#topnav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+    background: white;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(13,110,253,0.15);
+    box-shadow: 0 6px 30px rgba(15,23,42,0.08);
+    transition: all 0.3s ease;
+    padding: 12px 0;
+}
+
+/* LOGO */
+#topnav .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+#topnav .logo img {
+    height: 46px;
+    transition: transform 0.3s ease;
+}
+
+#topnav .logo:hover img {
+    transform: scale(1.08);
+}
+
+#topnav .brand-name {
+    font-size: 1.25rem;
+    /* color: #0d6efd; */
+    font-weight: 900;
+}
+
+/* MENU */
+#navigation {
+    display: flex;
+    align-items: center;
+}
+
+.navigation-menu {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.navigation-menu li a {
+    color: #334155;
+    font-weight: 600;
+    padding: 10px 0;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navigation-menu li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #0d6efd, #6610f2);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.navigation-menu li a:hover {
+    color: #0d6efd;
+}
+
+.navigation-menu li a:hover::after {
+    width: 100%;
+}
+
+/* DROPDOWN LIGHT */
+.has-dropdown:hover > .dropdown {
+    display: block;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(14px);
+    border-radius: 14px;
+    min-width: 460px;
+    padding: 12px 0;
+    box-shadow: 0 20px 40px rgba(15,23,42,0.15);
+    border: 1px solid rgba(13,110,253,0.15);
+}
+
+.dropdown li a {
+    padding: 12px 22px;
+    display: block;
+    color: #334155;
+    font-weight: 500;
+}
+
+.dropdown li a:hover {
+    background: rgba(13,110,253,0.06);
+    color: #0d6efd;
+}
+
+.nav-wrapper {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0 20px; 
+}
+/* TOGGLE MOBILE */
+.custom-toggler {
+    display: none;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+}
+
+.custom-toggler span {
+    width: 30px;
+    height: 3.5px; 
+    background: #0d6efd;
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+/* SCROLL */
+#topnav.scrolled {
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 40px rgba(15,23,42,0.12);
+}
+
+/* MOBILE */
+
+@media (max-width: 991px) {
+
+    .custom-toggler {
+        display: flex;
+    }
+
+    #navigation {
+        display: none; /* 🔒 FERMÉ PAR DÉFAUT */
+        flex-direction: column;
+        width: 100%;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid rgba(13,110,253,0.15);
+    }
+
+    #navigation.open {
+        display: flex; /* 🔓 OUVERT */
+    }
+
+    .navigation-menu {
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+    }
+
+    /* désactiver hover desktop */
+    /* .has-dropdown:hover > .dropdown {
+        display: none;
+    } */
+
+    .dropdown {
+        display: none;
+        position: static;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        padding-left: 14px;
+    }
+
+    .has-dropdown.open > .dropdown {
+        display: block;
+    }
+}
+
+
+/* ===============================
+   FOOTER FUTURISTE LIGHT
+=============================== */
+.footer-futuriste {
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+    color: #334155;
+    border-top: 1px solid rgba(13,110,253,0.15);
+    box-shadow: 0 -10px 40px rgba(15,23,42,0.08);
+    padding-top: 70px;
+}
+
+/* CONTACT */
+.footer-futuriste .contact-item i {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13,110,253,0.08);
+    border-radius: 50%;
+    color: #0d6efd;
+    margin-right: 12px;
+}
+
+.footer-futuriste .contact-item span,
+.footer-futuriste .contact-item a {
+    color: #334155;
+    font-weight: 500;
+}
+
+/* SOCIAL */
+.footer-futuriste .social-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13,110,253,0.08);
+    border-radius: 50%;
+    color: #0d6efd;
+    transition: 0.3s;
+}
+
+.footer-futuriste .social-icon:hover {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+/* FORMULAIRE */
+.footer-futuriste .form-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 22px;
+    border: 1px solid rgba(13,110,253,0.18);
+    box-shadow: 0 20px 40px rgba(15,23,42,0.1);
+}
+
+.footer-futuriste .form-card input,
+.footer-futuriste .form-card textarea {
+    background: #f8fafc;
+    border: 1px solid rgba(13,110,253,0.25);
+    color: #0f172a;
+}
+
+.footer-futuriste .form-card input::placeholder,
+.footer-futuriste .form-card textarea::placeholder {
+    color: #94a3b8;
+}
+
+.footer-futuriste .form-card button {
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-futuriste .form-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(13,110,253,.35);
+}
+
+/* FOOTER BOTTOM */
+.footer-futuriste .footer-bottom {
+    background: #f1f5f9;
+    padding: 22px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+}
